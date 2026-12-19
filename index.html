@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trending Games</title>
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #615e5e;
+            color: white;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .game {
+            width: 100%;
+            max-width: 1500px;
+            padding: 50px;
+            margin: auto;
+        }
+
+        .pop {
+            margin-bottom: 35px;
+        }
+
+        .category {
+            color: #e73700;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+        }
+
+        .title {
+            font-size: 40px;
+            margin: 12px 0;
+        }
+
+        .pop p {
+            color: #ccc;
+            font-size: 14px;
+        }
+
+        .hurd {
+            display: flex;
+            gap: 12px;
+            height: 450px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            position: relative;
+            flex: 1;
+            min-width: 0;
+            overflow: hidden;
+            border-radius: 15px;
+            cursor: pointer;
+            background:
+                linear-gradient(to top, #000, transparent 80%),
+                var(--game-image) center / cover;
+            transition: flex .6s ease, transform .4s;
+        }
+
+        .card.active {
+            flex: 3.5;
+        }
+
+        .item-desc {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            z-index: 2;
+            width: 100%;
+            padding: 25px;
+            opacity: 0;
+            transform: translateY(100%);
+            transition: .5s ease;
+        }
+
+        .card.active .item-desc {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .item-desc h3 {
+            font-size: 32px;
+            margin: 12px 0;
+        }
+
+        .item-desc p {
+            max-width: 380px;
+            color: #ccc;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* FOOTER */
+
+        .footer {
+            width: 100%;
+            background: linear-gradient(
+                120deg,
+                #080d20,
+                #101c3b,
+                #250b20
+            );
+            padding: 65px 50px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer::before {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: #e73700;
+            filter: blur(150px);
+            opacity: .35;
+            top: -150px;
+            right: 10%;
+        }
+
+        .footer-content {
+            max-width: 1300px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            gap: 65px;
+            position: relative;
+        }
+
+        .profile img {
+            width: 270px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 20px;
+            border: 2px solid #e73700;
+            box-shadow: 0 0 30px #e7370060;
+        }
+
+        .footer-info h2 {
+            font-size: 45px;
+            margin: 15px 0;
+        }
+
+        .footer-info p {
+            color: #aaa;
+            font-size: 15px;
+        }
+
+        .socials {
+            display: flex;
+            gap: 18px;
+            margin-top: 30px;
+        }
+
+        .socials a {
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            color: white;
+            font-size: 21px;
+            text-decoration: none;
+            border: 1px solid #ffffff30;
+            border-radius: 12px;
+            transition: .3s;
+        }
+
+        .socials a:hover {background: #e73700;
+            border-color: #e73700;
+            transform: translateY(-7px);
+            box-shadow: 0 0 20px #e7370080;
+        }
+
+        .footer-bottom {
+            max-width: 1300px;
+            margin: 50px auto 0;
+            padding-top: 20px;
+            border-top: 1px solid #ffffff20;
+            text-align: center;
+            color: #777;
+            font-size: 13px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 650px) {
+            .game {
+                padding: 25px 15px;
+            }
+
+            .hurd {
+                height: 350px;
+                gap: 7px;
+            }
+
+            .item-desc {
+                padding: 12px;
+            }
+
+            .item-desc h3 {
+                font-size: 20px;
+            }
+
+            .footer {
+                padding: 40px 20px 20px;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 30px;
+            }
+
+            .profile img {
+                width: 230px;
+                height: 260px;
+            }
+
+            .footer-info h2 {
+                font-size: 35px;
+            }
+
+            .socials {
+                justify-content: center;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <section class="game">
+
+        <div class="pop">
+            <span class="category">EXPLORE COLLECTION</span>
+            <h2 class="title">Trending Games</h2>
+            <p>Discover the most popular games of all time.</p>
+        </div>
+
+        <div class="hurd">
+
+            <div class="card active"
+                style="--game-image: url('https://www.yudiz.com/codepen/expandable-animated-card-slider/dota-2.jpg');">
+
+                <div class="item-desc">
+                    <span class="category">MOBA</span>
+                    <h3>Dota 2</h3>
+                    <p>Dota 2 is a multiplayer online battle arena developed by Valve.</p>
+                </div>
+            </div>
+
+            <div class="card"
+                style="--game-image: url('https://www.yudiz.com/codepen/expandable-animated-card-slider/winter-3.jpg');">
+
+                <div class="item-desc">
+                    <span class="category">ACTION RPG</span>
+                    <h3>The Witcher 3</h3>
+                    <p>Explore a vast fantasy world as Geralt of Rivia.</p>
+                </div>
+            </div>
+
+            <div class="card"
+                style="--game-image: url('https://www.yudiz.com/codepen/expandable-animated-card-slider/rdr-2.jpg');">
+
+                <div class="item-desc">
+                    <span class="category">ADVENTURE</span>
+                    <h3>RDR 2</h3>
+                    <p>Experience an epic story in the American Wild West.</p>
+                </div>
+            </div>
+
+            <div class="card"
+                style="--game-image: url('https://www.yudiz.com/codepen/expandable-animated-card-slider/pubg.jpg');">
+
+                <div class="item-desc">
+                    <span class="category">BATTLE ROYALE</span>
+                    <h3>PUBG Mobile</h3>
+                    <p>Enter the battlefield and compete to become the last player standing.</p>
+                </div>
+            </div>
+
+            <div class="card"
+                style="--game-image: url('https://www.yudiz.com/codepen/expandable-animated-card-slider/fortnite.jpg');">
+
+                <div class="item-desc">
+                    <span class="category">BATTLE ROYALE</span>
+                    <h3>Fortnite</h3>
+                    <p>Build, explore and fight in an exciting battle royale world.</p>
+                </div>
+            </div>
+
+            <div class="card"
+                style="--game-image: url('https://www.yudiz.com/codepen/expandable-animated-card-slider/far-cry-5.jpg');">
+
+                <div class="item-desc">
+                    <span class="category">FPS ACTION</span>
+                    <h3>Far Cry 5</h3>
+                    <p>Explore Hope County and experience an action-packed adventure.</p>
+                    </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <div class="profile">
+                <img src="-2147483648_-210074 (2).jpg" alt="Amirehsan">
+            </div>
+
+            <div class="footer-info">
+
+                <span class="category">DEVELOPER PORTFOLIO</span>
+
+                <h2>Amir Ehsan</h2>
+
+                <p>Front-End Developer | Creative Designer</p>
+
+                <div class="socials">
+
+                    <a href="https://github.com/Amirehsan211" aria-label="GitHub">
+                        <i class="fa-brands fa-github"></i>
+                    </a>
+
+                    <a href="https://www.linkedin.com/in/amirehsan-pr-539237435?utm_source=share_via&utm_content=profile&utm_medium=member_android" aria-label="LinkedIn">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </a>
+
+                    <a href="https://www.instagram.com/amirehsan_pr__?stkn=MWJsMmN4OWNsMnI2NQ==" aria-label="Instagram">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        
+
+    </footer>
+
+    <script>
+
+        const Card = document.querySelectorAll('.card');
+
+        function OpenCard() {
+
+            Card.forEach((card) => {
+
+                card.addEventListener('click', () => {
+
+                    Card.forEach((c) => {
+                        c.classList.remove('active');
+                    });
+
+                    card.classList.add('active');
+
+                });
+
+            });
+
+        }
+
+        OpenCard();
+
+    </script>
+
+</body>
+</html>
